@@ -4,6 +4,8 @@ import Combine
 @MainActor
 class WeatherViewModel: ObservableObject {
 
+    @Published var lastUpdated: Date?
+
     @Published var searchText = ""
     @Published var cities: [City] = []
     @Published var selectedCity: City?
@@ -71,6 +73,7 @@ class WeatherViewModel: ObservableObject {
 
         cities = []
         weather = nil
+        lastUpdated = nil
         airQuality = nil
 
         errorMessage = nil
@@ -107,6 +110,7 @@ class WeatherViewModel: ObservableObject {
             guard weatherID == id else { return }
 
             weather = result
+            lastUpdated = Date()
 
         } catch {
             guard weatherID == id else { return }
@@ -124,5 +128,10 @@ class WeatherViewModel: ObservableObject {
             guard weatherID == id else { return }
             airQualityError = "Air quality is currently unavailable."
         }
+    }
+
+    func refreshWeather() async {
+        guard let city = selectedCity else { return }
+        await loadWeather(for: city)
     }
 }

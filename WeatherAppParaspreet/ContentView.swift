@@ -75,13 +75,55 @@ struct ContentView: View {
                         }
                     }
 
+                    if let updated = viewModel.lastUpdated {
+                        HStack {
+                            Image(systemName: "clock.arrow.circlepath")
+
+                            Text("Last fetched: " +
+                                 updated.formatted(
+                                    date: .abbreviated,
+                                    time: .shortened
+                                 ))
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+
+                    if let weather = viewModel.weather {
+                        Text("Weather data time: " +
+                             weather.current.time.replacingOccurrences(
+                                of: "T", with: " "
+                             ) + " (city local time)")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+
                     Text("Weather data: Open-Meteo")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 .padding()
             }
+            .refreshable {
+                await viewModel.refreshWeather()
+            }
             .navigationTitle("City Explorer")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        Task {
+                            await viewModel.refreshWeather()
+                        }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }
+                    .disabled(
+                        viewModel.selectedCity == nil ||
+                        viewModel.isLoading
+                    )
+                    .accessibilityLabel("Refresh Weather")
+                }
+            }
         }
     }
 }
