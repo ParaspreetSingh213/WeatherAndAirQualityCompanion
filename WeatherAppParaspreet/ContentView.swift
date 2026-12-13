@@ -1,25 +1,45 @@
 import SwiftUI
 
 struct ContentView: View {
+
+    @StateObject private var viewModel = WeatherViewModel()
+
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                Image(systemName: "cloud.sun.fill")
-                    .font(.system(size: 80))
-                    .foregroundStyle(.blue)
+            ScrollView {
+                VStack(spacing: 20) {
 
-                Text("Weather and Air Quality")
-                    .font(.title)
-                    .bold()
+                    CitySearchView(viewModel: viewModel)
 
-                Text("Explore weather conditions around the world.")
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
+                    if let error = viewModel.errorMessage {
+                        Text(error)
+                            .foregroundStyle(.red)
+                    }
 
-                Text("Paraspreet Singh")
-                    .font(.caption)
+                    if let city = viewModel.selectedCity {
+                        Image(systemName: "location.fill")
+                            .font(.largeTitle)
+                            .foregroundStyle(.blue)
+
+                        Text(city.name)
+                            .font(.largeTitle)
+                            .bold()
+
+                        Text(city.fullName)
+                            .foregroundStyle(.secondary)
+
+                    } else {
+                        ContentUnavailableView(
+                            "Search for a City",
+                            systemImage: "cloud.sun",
+                            description: Text(
+                                "Select a city to view its weather."
+                            )
+                        )
+                    }
+                }
+                .padding()
             }
-            .padding()
             .navigationTitle("City Explorer")
         }
     }
