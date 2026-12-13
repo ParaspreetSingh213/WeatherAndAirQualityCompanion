@@ -76,6 +76,7 @@ extension WeatherService {
                 "longitude": String(city.longitude),
                 "current": "temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m",
                 "daily": "temperature_2m_max,temperature_2m_min",
+                "hourly": "temperature_2m,weather_code,precipitation_probability",
                 "timezone": "auto",
                 "forecast_days": "2"
             ]

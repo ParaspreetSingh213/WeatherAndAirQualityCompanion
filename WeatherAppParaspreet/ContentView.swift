@@ -54,6 +54,10 @@ struct ContentView: View {
                         )
                     }
 
+                    if let weather = viewModel.weather {
+                        ForecastView(hours: weather.upcomingHours)
+                    }
+
                     if let airQuality = viewModel.airQuality {
                         AirQualityView(airQuality: airQuality.current)
                     }
