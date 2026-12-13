@@ -14,21 +14,37 @@ struct ContentView: View {
                     if let error = viewModel.errorMessage {
                         Text(error)
                             .foregroundStyle(.red)
+
+                        if let city = viewModel.selectedCity {
+                            Button("Retry Weather") {
+                                Task {
+                                    await viewModel.loadWeather(for: city)
+                                }
+                            }
+                        }
+
+                        Button("Retry Search") {
+                            Task {
+                                await viewModel.searchCities()
+                            }
+                        }
                     }
 
-                    if let city = viewModel.selectedCity {
-                        Image(systemName: "location.fill")
-                            .font(.largeTitle)
-                            .foregroundStyle(.blue)
+                    if viewModel.isLoading {
+                        ProgressView("Loading weather...")
+                            .padding()
+                    }
 
-                        Text(city.name)
-                            .font(.largeTitle)
-                            .bold()
+                    if let city = viewModel.selectedCity,
+                       let weather = viewModel.weather {
 
-                        Text(city.fullName)
-                            .foregroundStyle(.secondary)
+                        CurrentWeatherView(
+                            city: city,
+                            weather: weather
+                        )
 
-                    } else {
+                    } else if viewModel.selectedCity == nil {
+
                         ContentUnavailableView(
                             "Search for a City",
                             systemImage: "cloud.sun",
@@ -37,6 +53,10 @@ struct ContentView: View {
                             )
                         )
                     }
+
+                    Text("Weather data: Open-Meteo")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
                 .padding()
             }

@@ -64,3 +64,21 @@ class WeatherService {
         return response.results ?? []
     }
 }
+
+extension WeatherService {
+
+    func getWeather(for city: City) async throws -> WeatherResponse {
+
+        try await fetch(
+            from: "https://api.open-meteo.com/v1/forecast",
+            parameters: [
+                "latitude": String(city.latitude),
+                "longitude": String(city.longitude),
+                "current": "temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m",
+                "daily": "temperature_2m_max,temperature_2m_min",
+                "timezone": "auto",
+                "forecast_days": "2"
+            ]
+        )
+    }
+}

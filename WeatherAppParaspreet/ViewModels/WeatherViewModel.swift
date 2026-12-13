@@ -4,6 +4,11 @@ import Combine
 @MainActor
 class WeatherViewModel: ObservableObject {
 
+    @Published var weather: WeatherResponse?
+    @Published var isLoading = false
+
+    private var weatherID = UUID()
+
     @Published var searchText = ""
     @Published var cities: [City] = []
     @Published var selectedCity: City?
@@ -59,8 +64,43 @@ class WeatherViewModel: ObservableObject {
         searchID = UUID()
         isSearching = false
         selectedCity = city
+        weatherID = UUID()
+        weather = nil
+        isLoading = true
+
+        Task {
+            await loadWeather(for: city)
+        }
         searchText = city.name
         cities = []
         errorMessage = nil
+    }
+
+    func loadWeather(for city: City) async {
+
+        guard selectedCity?.id == city.id else { return }
+
+        let id = UUID()
+        weatherID = id
+
+        isLoading = true
+        errorMessage = nil
+
+        defer {
+            if weatherID == id {
+                isLoading = false
+            }
+        }
+
+        do {
+            let result = try await service.getWeather(for: city)
+
+            guard weatherID == id else { return }
+
+            weather = result
+        } catch {
+            guard weatherID == id else { return }
+            errorMessage = error.localizedDescription
+        }
     }
 }
