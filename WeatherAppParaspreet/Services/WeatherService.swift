@@ -82,3 +82,19 @@ extension WeatherService {
         )
     }
 }
+
+extension WeatherService {
+
+    func getAirQuality(for city: City) async throws -> AirQualityResponse {
+
+        try await fetch(
+            from: "https://air-quality-api.open-meteo.com/v1/air-quality",
+            parameters: [
+                "latitude": String(city.latitude),
+                "longitude": String(city.longitude),
+                "current": "us_aqi,pm2_5,pm10",
+                "timezone": "auto"
+            ]
+        )
+    }
+}

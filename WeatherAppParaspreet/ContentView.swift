@@ -54,6 +54,23 @@ struct ContentView: View {
                         )
                     }
 
+                    if let airQuality = viewModel.airQuality {
+                        AirQualityView(airQuality: airQuality.current)
+                    }
+
+                    if let error = viewModel.airQualityError {
+                        Text(error)
+                            .foregroundStyle(.red)
+
+                        if let city = viewModel.selectedCity {
+                            Button("Retry Air Quality") {
+                                Task {
+                                    await viewModel.loadWeather(for: city)
+                                }
+                            }
+                        }
+                    }
+
                     Text("Weather data: Open-Meteo")
                         .font(.caption)
                         .foregroundStyle(.secondary)

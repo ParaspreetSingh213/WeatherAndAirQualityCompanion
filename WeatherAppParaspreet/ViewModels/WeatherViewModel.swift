@@ -4,19 +4,20 @@ import Combine
 @MainActor
 class WeatherViewModel: ObservableObject {
 
-    @Published var weather: WeatherResponse?
-    @Published var isLoading = false
-
-    private var weatherID = UUID()
-
     @Published var searchText = ""
     @Published var cities: [City] = []
     @Published var selectedCity: City?
+    @Published var weather: WeatherResponse?
+    @Published var airQuality: AirQualityResponse?
+
     @Published var isSearching = false
+    @Published var isLoading = false
     @Published var errorMessage: String?
+    @Published var airQualityError: String?
 
     private let service = WeatherService()
     private var searchID = UUID()
+    private var weatherID = UUID()
 
     func searchCities() async {
 
@@ -61,19 +62,26 @@ class WeatherViewModel: ObservableObject {
     }
 
     func selectCity(_ city: City) {
+
         searchID = UUID()
-        isSearching = false
-        selectedCity = city
         weatherID = UUID()
+
+        selectedCity = city
+        searchText = city.name
+
+        cities = []
         weather = nil
+        airQuality = nil
+
+        errorMessage = nil
+        airQualityError = nil
+
+        isSearching = false
         isLoading = true
 
         Task {
             await loadWeather(for: city)
         }
-        searchText = city.name
-        cities = []
-        errorMessage = nil
     }
 
     func loadWeather(for city: City) async {
@@ -85,6 +93,7 @@ class WeatherViewModel: ObservableObject {
 
         isLoading = true
         errorMessage = nil
+        airQualityError = nil
 
         defer {
             if weatherID == id {
@@ -98,9 +107,22 @@ class WeatherViewModel: ObservableObject {
             guard weatherID == id else { return }
 
             weather = result
+
         } catch {
             guard weatherID == id else { return }
             errorMessage = error.localizedDescription
+        }
+
+        do {
+            let result = try await service.getAirQuality(for: city)
+
+            guard weatherID == id else { return }
+
+            airQuality = result
+
+        } catch {
+            guard weatherID == id else { return }
+            airQualityError = "Air quality is currently unavailable."
         }
     }
 }
