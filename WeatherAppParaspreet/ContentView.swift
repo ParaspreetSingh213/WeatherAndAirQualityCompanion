@@ -11,6 +11,8 @@ struct ContentView: View {
 
                     CitySearchView(viewModel: viewModel)
 
+                    FavouriteView(viewModel: viewModel)
+
                     if let error = viewModel.errorMessage {
                         Text(error)
                             .foregroundStyle(.red)

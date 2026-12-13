@@ -1,10 +1,15 @@
 import Foundation
 import Combine
+import WidgetKit
 
 @MainActor
 class WeatherViewModel: ObservableObject {
 
     @Published var lastUpdated: Date?
+
+    @Published var favouriteCity: City?
+
+    private let favouriteService = FavouriteService()
 
     @Published var searchText = ""
     @Published var cities: [City] = []
@@ -20,6 +25,28 @@ class WeatherViewModel: ObservableObject {
     private let service = WeatherService()
     private var searchID = UUID()
     private var weatherID = UUID()
+
+    init() {
+        favouriteCity = favouriteService.load()
+    }
+
+    func toggleFavourite() {
+
+        guard let city = selectedCity else { return }
+
+        if favouriteCity?.id == city.id {
+            favouriteService.remove()
+            favouriteCity = nil
+        } else {
+            favouriteService.save(city)
+            favouriteCity = city
+        }
+    }
+
+    func openFavourite() {
+        guard let city = favouriteCity else { return }
+        selectCity(city)
+    }
 
     func searchCities() async {
 
@@ -69,6 +96,9 @@ class WeatherViewModel: ObservableObject {
         weatherID = UUID()
 
         selectedCity = city
+
+        SharedWeatherStore.clear()
+        WidgetCenter.shared.reloadAllTimelines()
         searchText = city.name
 
         cities = []
@@ -111,6 +141,7 @@ class WeatherViewModel: ObservableObject {
 
             weather = result
             lastUpdated = Date()
+            updateWidget()
 
         } catch {
             guard weatherID == id else { return }
@@ -123,6 +154,7 @@ class WeatherViewModel: ObservableObject {
             guard weatherID == id else { return }
 
             airQuality = result
+            updateWidget()
 
         } catch {
             guard weatherID == id else { return }
@@ -133,5 +165,34 @@ class WeatherViewModel: ObservableObject {
     func refreshWeather() async {
         guard let city = selectedCity else { return }
         await loadWeather(for: city)
+    }
+
+    func updateWidget() {
+
+        guard let city = selectedCity,
+              let weather = weather,
+              let updated = lastUpdated else {
+            return
+        }
+
+        let summary = WeatherSummary(
+            city: city.name,
+            temperature: WeatherIcon.temperature(
+                weather.current.temperature_2m
+            ),
+            condition: WeatherIcon.description(
+                for: weather.current.weather_code
+            ),
+            symbol: WeatherIcon.symbol(
+                for: weather.current.weather_code
+            ),
+            airQuality: airQuality?.current.category
+                ?? "Unavailable",
+            updated: updated
+        )
+
+        SharedWeatherStore.save(summary)
+
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }

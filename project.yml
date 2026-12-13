@@ -18,6 +18,17 @@ targets:
     sources:
       - WeatherAppParaspreet
       - Shared
+
+    dependencies:
+      - target: WeatherWidget
+        embed: true
+
+    entitlements:
+      path: WeatherAppParaspreet/App.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.paraspreet.WeatherAppParaspreet
+
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.paraspreet.WeatherAppParaspreet
@@ -25,3 +36,46 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Weather Companion
         TARGETED_DEVICE_FAMILY: "1,2"
+
+  WeatherWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - WeatherWidget
+      - Shared
+
+    info:
+      path: WeatherWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Weather Companion
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+    entitlements:
+      path: WeatherWidget/Widget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.paraspreet.WeatherAppParaspreet
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.paraspreet.WeatherAppParaspreet.WeatherWidget
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+schemes:
+  WeatherAppParaspreet:
+    build:
+      targets:
+        WeatherAppParaspreet: all
+        WeatherWidget: all
+    run:
+      config: Debug
+
+  WeatherWidget:
+    build:
+      targets:
+        WeatherWidget: all
+    run:
+      config: Debug

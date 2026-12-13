@@ -12,25 +12,66 @@
 		44A5850ED3AACB6CDA253D3C /* WeatherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A796B8DB00071BDE5B3A2F89 /* WeatherViewModel.swift */; };
 		44D6295DED4B8D01EFE1989B /* CurrentWeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327326CAE89D245207407270 /* CurrentWeatherView.swift */; };
 		55CEEE16F78A7D0E1D6270BC /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F08773D16343DC2474A3D2A /* WeatherService.swift */; };
+		57B69F1D5AF2E71D82E40D95 /* WeatherSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239A89381AB2E029235A9FA0 /* WeatherSummary.swift */; };
 		6193850C458D8F31E98040CF /* AirQuality.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF583F97F1F9F4C4336322C /* AirQuality.swift */; };
 		6E5462152FCE54EAC8267507 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCDFA085ACEA6BBC53D44281 /* ContentView.swift */; };
 		7323A2E80E6946FC5D9255BF /* AirQualityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96BDE4E5DD7A11229591390B /* AirQualityView.swift */; };
+		8274A7DA15234B1D2D31D26F /* SharedWeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9433B37FA37495A7B52F33C7 /* SharedWeatherStore.swift */; };
 		8425BA95DAC7663FDBD75477 /* WeatherResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B9317A004D308B8B0A6EA6 /* WeatherResponse.swift */; };
+		998F3716EE8167342A77D0B4 /* WeatherSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239A89381AB2E029235A9FA0 /* WeatherSummary.swift */; };
+		9ADCA798377FBB8171DA642C /* WeatherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E712344C4D4B5A0A29FED8 /* WeatherWidget.swift */; };
 		9DFEB66CC74E13866DFFF9B5 /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705108B38620D4B573014799 /* City.swift */; };
 		B07F04FB2A14508B435C6B73 /* CitySearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5BDBD71151AA35DF2C9560 /* CitySearchView.swift */; };
+		D0DF14B3A457EE812B5BDEED /* SharedWeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9433B37FA37495A7B52F33C7 /* SharedWeatherStore.swift */; };
+		E75C06B5BF2846DC64A57539 /* WeatherWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A445898624BE3A1C6296C0C /* WeatherWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F079A9CDEE5EBB73B582515A /* FavouriteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF964594A6949005B73EF62 /* FavouriteService.swift */; };
+		F30ECA692375A04E544064BC /* FavouriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC21C5FBC8AB0F489CF9FFF /* FavouriteView.swift */; };
 		FF5DB63A27AA1F574F317BC6 /* WeatherAppParaspreetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36EF6C244981176299D266E4 /* WeatherAppParaspreetApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		881A429E82554E79AE870089 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30665FE48DF1142185FF87C0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 955703090067786972D83B02;
+			remoteInfo = WeatherWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E726C3E133528B5B746B91DC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E75C06B5BF2846DC64A57539 /* WeatherWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		07B53F35423BAC03699DD791 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		239A89381AB2E029235A9FA0 /* WeatherSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherSummary.swift; sourceTree = "<group>"; };
+		30E712344C4D4B5A0A29FED8 /* WeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidget.swift; sourceTree = "<group>"; };
 		327326CAE89D245207407270 /* CurrentWeatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentWeatherView.swift; sourceTree = "<group>"; };
 		36EF6C244981176299D266E4 /* WeatherAppParaspreetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherAppParaspreetApp.swift; sourceTree = "<group>"; };
+		3EC21C5FBC8AB0F489CF9FFF /* FavouriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavouriteView.swift; sourceTree = "<group>"; };
 		3F08773D16343DC2474A3D2A /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		4CCAFA60662E5D35CEEED08B /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		5E8F2569A80D199202580668 /* ForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastView.swift; sourceTree = "<group>"; };
 		63690B5B6F9CCCE05CC6ABA8 /* WeatherIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherIcon.swift; sourceTree = "<group>"; };
 		705108B38620D4B573014799 /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
+		7A445898624BE3A1C6296C0C /* WeatherWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WeatherWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9433B37FA37495A7B52F33C7 /* SharedWeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedWeatherStore.swift; sourceTree = "<group>"; };
 		96BDE4E5DD7A11229591390B /* AirQualityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirQualityView.swift; sourceTree = "<group>"; };
 		A796B8DB00071BDE5B3A2F89 /* WeatherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherViewModel.swift; sourceTree = "<group>"; };
 		B0B9317A004D308B8B0A6EA6 /* WeatherResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherResponse.swift; sourceTree = "<group>"; };
+		B6E2919CC66A9A989189C5A5 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		EBF964594A6949005B73EF62 /* FavouriteService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavouriteService.swift; sourceTree = "<group>"; };
 		EC5BDBD71151AA35DF2C9560 /* CitySearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySearchView.swift; sourceTree = "<group>"; };
 		F8BCB1445C02572FAE58AD3C /* WeatherAppParaspreet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WeatherAppParaspreet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCDFA085ACEA6BBC53D44281 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -49,6 +90,7 @@
 		1B1DDB600D6077DAF95AA609 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				EBF964594A6949005B73EF62 /* FavouriteService.swift */,
 				3F08773D16343DC2474A3D2A /* WeatherService.swift */,
 			);
 			path = Services;
@@ -57,6 +99,8 @@
 		8593710D1AB8E2B67B62DC9A /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				9433B37FA37495A7B52F33C7 /* SharedWeatherStore.swift */,
+				239A89381AB2E029235A9FA0 /* WeatherSummary.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -75,6 +119,7 @@
 				96BDE4E5DD7A11229591390B /* AirQualityView.swift */,
 				EC5BDBD71151AA35DF2C9560 /* CitySearchView.swift */,
 				327326CAE89D245207407270 /* CurrentWeatherView.swift */,
+				3EC21C5FBC8AB0F489CF9FFF /* FavouriteView.swift */,
 				5E8F2569A80D199202580668 /* ForecastView.swift */,
 			);
 			path = Views;
@@ -94,6 +139,7 @@
 			isa = PBXGroup;
 			children = (
 				F8BCB1445C02572FAE58AD3C /* WeatherAppParaspreet.app */,
+				7A445898624BE3A1C6296C0C /* WeatherWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -101,6 +147,7 @@
 		D51A25A309104250944A9479 /* WeatherAppParaspreet */ = {
 			isa = PBXGroup;
 			children = (
+				4CCAFA60662E5D35CEEED08B /* App.entitlements */,
 				FCDFA085ACEA6BBC53D44281 /* ContentView.swift */,
 				36EF6C244981176299D266E4 /* WeatherAppParaspreetApp.swift */,
 				A1666BB5EBC56DFF9CD787CF /* Models */,
@@ -112,11 +159,22 @@
 			path = WeatherAppParaspreet;
 			sourceTree = "<group>";
 		};
+		E4734B38D29A72707FF583C7 /* WeatherWidget */ = {
+			isa = PBXGroup;
+			children = (
+				07B53F35423BAC03699DD791 /* Info.plist */,
+				30E712344C4D4B5A0A29FED8 /* WeatherWidget.swift */,
+				B6E2919CC66A9A989189C5A5 /* Widget.entitlements */,
+			);
+			path = WeatherWidget;
+			sourceTree = "<group>";
+		};
 		F6D60BD146EA5525156D049D = {
 			isa = PBXGroup;
 			children = (
 				8593710D1AB8E2B67B62DC9A /* Shared */,
 				D51A25A309104250944A9479 /* WeatherAppParaspreet */,
+				E4734B38D29A72707FF583C7 /* WeatherWidget */,
 				D3F36D89B590E81A4ABBC83E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -124,15 +182,34 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		955703090067786972D83B02 /* WeatherWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9554E2AB6468D3EB7014DA9A /* Build configuration list for PBXNativeTarget "WeatherWidget" */;
+			buildPhases = (
+				2737BB050BCFBA1C989428FB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WeatherWidget;
+			packageProductDependencies = (
+			);
+			productName = WeatherWidget;
+			productReference = 7A445898624BE3A1C6296C0C /* WeatherWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		E3625F1389ADF68D4274CEA9 /* WeatherAppParaspreet */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 87C7F1B8DC2FCB486D3B418E /* Build configuration list for PBXNativeTarget "WeatherAppParaspreet" */;
 			buildPhases = (
 				1A26B12F28D53A0085D75D0E /* Sources */,
+				E726C3E133528B5B746B91DC /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E936F64A62AF8C2BE3607723 /* PBXTargetDependency */,
 			);
 			name = WeatherAppParaspreet;
 			packageProductDependencies = (
@@ -167,6 +244,7 @@
 			projectRoot = "";
 			targets = (
 				E3625F1389ADF68D4274CEA9 /* WeatherAppParaspreet */,
+				955703090067786972D83B02 /* WeatherWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -182,18 +260,58 @@
 				B07F04FB2A14508B435C6B73 /* CitySearchView.swift in Sources */,
 				6E5462152FCE54EAC8267507 /* ContentView.swift in Sources */,
 				44D6295DED4B8D01EFE1989B /* CurrentWeatherView.swift in Sources */,
+				F079A9CDEE5EBB73B582515A /* FavouriteService.swift in Sources */,
+				F30ECA692375A04E544064BC /* FavouriteView.swift in Sources */,
 				2FBFAD3FEFF9F905BAA82D58 /* ForecastView.swift in Sources */,
+				8274A7DA15234B1D2D31D26F /* SharedWeatherStore.swift in Sources */,
 				FF5DB63A27AA1F574F317BC6 /* WeatherAppParaspreetApp.swift in Sources */,
 				41FA7C41E6CFA391B595A43D /* WeatherIcon.swift in Sources */,
 				8425BA95DAC7663FDBD75477 /* WeatherResponse.swift in Sources */,
 				55CEEE16F78A7D0E1D6270BC /* WeatherService.swift in Sources */,
+				998F3716EE8167342A77D0B4 /* WeatherSummary.swift in Sources */,
 				44A5850ED3AACB6CDA253D3C /* WeatherViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2737BB050BCFBA1C989428FB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0DF14B3A457EE812B5BDEED /* SharedWeatherStore.swift in Sources */,
+				57B69F1D5AF2E71D82E40D95 /* WeatherSummary.swift in Sources */,
+				9ADCA798377FBB8171DA642C /* WeatherWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		E936F64A62AF8C2BE3607723 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 955703090067786972D83B02 /* WeatherWidget */;
+			targetProxy = 881A429E82554E79AE870089 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0C19B18ADB6CF686A595A8A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = WeatherWidget/Widget.entitlements;
+				INFOPLIST_FILE = WeatherWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.paraspreet.WeatherAppParaspreet.WeatherWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		33D2A3EADB7392C59F7CBE06 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -256,6 +374,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WeatherAppParaspreet/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Weather Companion";
@@ -274,6 +393,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WeatherAppParaspreet/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Weather Companion";
@@ -284,6 +404,24 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.paraspreet.WeatherAppParaspreet;
 				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C9C97772E303A6505BE72A9D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = WeatherWidget/Widget.entitlements;
+				INFOPLIST_FILE = WeatherWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.paraspreet.WeatherAppParaspreet.WeatherWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -370,6 +508,15 @@
 			buildConfigurations = (
 				585382AFE49DDE42242D5461 /* Debug */,
 				B01FBF45DFABFC34562FBC0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9554E2AB6468D3EB7014DA9A /* Build configuration list for PBXNativeTarget "WeatherWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C19B18ADB6CF686A595A8A8 /* Debug */,
+				C9C97772E303A6505BE72A9D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
